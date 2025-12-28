@@ -1,41 +1,43 @@
 <?php
 include "db.php";
 
+/* ADD STUDENT */
 if (isset($_POST['add'])) {
     $name = $_POST['name'];
     $email = $_POST['email'];
     $course = $_POST['course'];
 
-    $sql = "INSERT INTO students (name, email, course) VALUES (?, ?, ?)";
-    $stmt = $conn->prepare($sql);
-    $stmt->bind_param("sss", $name, $email, $course);
-    $stmt->execute();
+    mysqli_query($conn, "INSERT INTO students (name, email, course)
+    VALUES ('$name', '$email', '$course')");
 }
 ?>
 
-<h2>Add Student</h2>
+<h3>Add Student</h3>
+
 <form method="post">
-    Name: <input type="text" name="name" required><br><br>
-    Email: <input type="email" name="email" required><br><br>
-    Course: <input type="text" name="course" required><br><br>
-    <button name="add">Add Student</button>
+    Name: <input type="text" name="name"><br><br>
+    Email: <input type="text" name="email"><br><br>
+    Course: <input type="text" name="course"><br><br>
+    <button name="add">Add</button>
 </form>
 
 <hr>
 
-<h2>Student List</h2>
-<table border="1" cellpadding="5">
+<h3>Student List</h3>
+
+<table border="1">
 <tr>
     <th>ID</th>
     <th>Name</th>
     <th>Email</th>
     <th>Course</th>
-    <th>Actions</th>
+    <th>Action</th>
 </tr>
 
 <?php
-$result = $conn->query("SELECT * FROM students");
-while ($row = $result->fetch_assoc()) {
+$result = mysqli_query($conn, "SELECT * FROM students");
+
+while ($row = mysqli_fetch_assoc($result)) {
 ?>
 <tr>
     <td><?php echo $row['id']; ?></td>
@@ -43,7 +45,7 @@ while ($row = $result->fetch_assoc()) {
     <td><?php echo $row['email']; ?></td>
     <td><?php echo $row['course']; ?></td>
     <td>
-        <a href="edit.php?id=<?php echo $row['id']; ?>">Edit</a> |
+        <a href="edit.php?id=<?php echo $row['id']; ?>">Edit</a>
         <a href="delete.php?id=<?php echo $row['id']; ?>">Delete</a>
     </td>
 </tr>

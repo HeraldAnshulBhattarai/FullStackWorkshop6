@@ -1,14 +1,7 @@
 <?php
-$host = "localhost";
-$user = "root";
-$pass = "";
-$dbname = "school_db";
+$conn = mysqli_connect("localhost", "root", "", "school_db");
 
-$conn = new mysqli($host, $user, $pass, $dbname);
-
-if ($conn->connect_error) {
-    echo "Connection failed";
-} else {
-    echo "Database connected successfully";
+if (!$conn) {
+    die("Database not connected");
 }
 ?>
